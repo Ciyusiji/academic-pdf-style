@@ -1,0 +1,80 @@
+\documentclass[a4paper]{article}
+\usepackage{academic-pdf-style}
+\usepackage{float,needspace,pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={中文 PDF 排版样例}}
+\begin{document}
+\PdfTitle{中文 PDF 排版样例}
+
+本样例用于展示已确认的文档样式。页面采用 A4 纸型，正文为宋体小四，英文及数字使用 Times New Roman，整体以白底黑字为主。以下内容同时展示中英文混排、数学公式、三线表和曲线图。
+
+\section{正文与重点标注}
+\subsection{中英文混排}
+正文采用两端对齐、首行缩进两字的排版方式。段落之间不额外空行，通过标题层级组织内容。例如，Linear Regression、Model A 与数值 12.50 均沿用英文及数字字体，与中文正文保持协调。
+
+\subsubsection{重点文字的处理}
+红色用于标注\PdfKeyPoint{重点内容，如关键参数或主要结论}，蓝色用于标注\PdfPendingReview{待审核内容}。其余文字保持黑色，重点处也可以使用\textbf{黑色加粗}。本页不设置彩色底纹、渐变或装饰性背景。
+
+\section{公式与符号说明}
+为展示公式排版，定义一条随时间衰减的振动曲线，并用同一公式生成后文的表格与图形：
+\begin{equation}
+ x(t)=A\mathrm{e}^{-\alpha t}\cos(2\pi f t),\qquad
+ E(t)=A\mathrm{e}^{-\alpha t}.
+ \label{eq:demo}
+\end{equation}
+式中，$t$ 为时间，$x(t)$ 为位移，$E(t)$ 为幅值包络；$A$ 为初始幅值，$\alpha$ 为衰减系数，$f$ 为频率。本例取 \PdfKeyPoint{$A=10\,\mathrm{mm}$、$\alpha=0.35\,\mathrm{s}^{-1}$、$f=1\,\mathrm{Hz}$}。
+
+\PdfKeyPoint{本例数据仅用于排版展示。}公式中的变量采用数学斜体，单位采用正体，公式编号置于右侧，并可在正文中通过式~\eqref{eq:demo} 交叉引用。
+
+\Needspace{15\baselineskip}
+\section{三线表与图表}
+\subsection{三线表示例}
+表~\ref{tab:demo} 列出若干时刻的计算结果。表格只保留顶线、表头下分隔线和底线，数值按统一的小数位数显示，单位写在表头中。
+\begin{table}[H]
+\centering
+\caption{示意曲线的采样数据}\label{tab:demo}
+\setstretch{1}\fontsize{10.5bp}{14.4bp}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule[0.9pt]
+\multicolumn{1}{c}{时间 $t$ / s} & \multicolumn{1}{c}{位移 $x(t)$ / mm} & \multicolumn{1}{c}{包络 $E(t)$ / mm} & \multicolumn{1}{c}{幅值比 $E(t)/A$} \\
+\midrule[0.5pt]
+0.0 & 10.00 & 10.00 & 1.000 \\
+0.5 & −8.39 & 8.39 & 0.839 \\
+1.0 & 7.05 & 7.05 & 0.705 \\
+1.5 & −5.92 & 5.92 & 0.592 \\
+2.0 & 4.97 & 4.97 & 0.497 \\
+\bottomrule[0.9pt]
+\end{tabular*}
+\end{table}
+
+\subsection{曲线图示例}
+图~\ref{fig:demo} 中，实线表示位移，虚线表示正、负幅值包络。图内使用白色背景和黑色坐标文字，通过线型区分曲线。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ width=12.6cm,height=6.5cm,
+ xmin=0,xmax=4,ymin=-11,ymax=11,
+ xtick={0,1,2,3,4},ytick={-10,-5,0,5,10},
+ xlabel={时间 $t$ / s},ylabel={位移 / mm},
+ axis lines=left,axis line style={black,thin},
+ tick align=outside,tick style={black},
+ tick label style={font=\fontsize{10bp}{12bp}\selectfont},
+ label style={font=\fontsize{10.5bp}{13bp}\selectfont},
+ legend style={draw=none,fill=none,font=\fontsize{10bp}{12bp}\selectfont,
+   at={(0.98,0.98)},anchor=north east,cells={anchor=west}},
+ grid=none,clip=true]
+\addplot[black,line width=0.8pt,domain=0:4,samples=401]{10*exp(-0.35*x)*cos(deg(2*pi*x))};
+\addlegendentry{位移 $x(t)$}
+\addplot[black,dashed,line width=0.65pt,domain=0:4,samples=101]{10*exp(-0.35*x)};
+\addlegendentry{幅值包络 $\pm E(t)$}
+\addplot[black,dashed,line width=0.65pt,domain=0:4,samples=101,forget plot]{-10*exp(-0.35*x)};
+\end{axis}
+\end{tikzpicture}
+\caption{衰减振动曲线及其幅值包络}\label{fig:demo}
+\end{figure}
+
+由式~\eqref{eq:demo} 可得，当 $t=2\,\mathrm{s}$ 时，包络幅值约为 $4.97\,\mathrm{mm}$，即初始幅值的 \PdfKeyPoint{49.7\%}。这一数值与表~\ref{tab:demo} 及图~\ref{fig:demo} 对应一致。
+\end{document}
+

@@ -1,0 +1,5 @@
+interface:
+  display_name: "中文学术 PDF 排版"
+  short_description: "将中文文档或 Markdown 转为宋体、三线表排版的 PDF，并用红色标重点、蓝色标待审核"
+policy:
+  allow_implicit_invocation: true
